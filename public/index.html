@@ -584,7 +584,7 @@ footer{background:var(--green2);color:#B4C7BA;font-size:14.5px}
 <p class="cst" id="p-cst" aria-live="polite"></p>
 <div class="row"><a class="btn b-gold b-wa" id="p-send" href="#plan"><svg aria-hidden="true"><use href="#wa"/></svg>Send this plan</a><button class="btn b-ghost" type="button" id="p-copy">Copy</button></div>
 <p class="pst" id="p-status" aria-live="polite"></p>
-<ul class="fine"><li>Prices are in South African rand (ZAR). Paid upfront on the 1st. Month to month, with one month's notice.</li><li>Ad budget and Meta Verified: FernFlow pays Meta for you and adds it to your monthly invoice at cost, so you get one bill.</li><li>The founding offer and discount codes come off our fee only, for new clients, one per business.</li></ul>
+<ul class="fine"><li>Prices are in South African rand (ZAR). Paid upfront on the 1st. Month to month, with one month's notice.</li><li>Ad budget and Meta Verified: FernFlow pays Meta for you and adds it to your monthly invoice at cost, so you get one bill.</li><li>The founding offer and discount codes come off our fee only, for new clients, one per business. Codes are for members of our WhatsApp community.</li></ul>
 </aside>
 </div>
 </div>
@@ -628,7 +628,7 @@ footer{background:var(--green2);color:#B4C7BA;font-size:14.5px}
 <p id="r-em" hidden>Email <a id="c-em" href="#contact"></a></p>
 <p id="r-ig" hidden>Instagram <a id="c-ig" href="#contact"></a></p>
 <p id="r-fb" hidden>Facebook <a id="c-fb" href="#contact">FernFlow</a></p>
-<p id="r-ch" hidden>WhatsApp channel <a id="c-ch" href="#contact" rel="noopener">monthly codes and tips</a></p>
+<p id="r-ch" hidden>WhatsApp community <a id="c-ch" href="#contact" rel="noopener">join for members-only codes</a></p>
 <p id="r-pay" hidden>Clients <a id="c-pay" href="#contact" rel="noopener">pay an invoice online</a></p>
 </div>
 </div>
@@ -654,7 +654,7 @@ footer{background:var(--green2);color:#B4C7BA;font-size:14.5px}
 <div class="wrap fg">
 <div><a class="logo" href="#top"><svg aria-hidden="true"><use href="#mk"/></svg><span><b>Fern</b>Flow</span></a><p>Calm, consistent social media for small businesses, wherever they are. Run from the Garden Route, South Africa.</p></div>
 <div><h4>Explore</h4><a href="#how">How it works</a><a href="#results">Results</a><a href="#work">Our work</a><a href="#packages">Packages</a><a href="#plan">Your plan</a><a href="#about">About</a></div>
-<div><h4>Talk to us</h4><a href="#contact">Free page check</a><a href="#contact" id="f-wa2">WhatsApp</a><a href="#" id="f-fb" hidden>Facebook</a><a href="#" id="f-ig" hidden>Instagram</a><a href="#" id="f-ch" hidden rel="noopener">WhatsApp channel</a><a href="#" id="f-pay" hidden rel="noopener">Pay an invoice</a><a href="/privacy">Privacy</a></div>
+<div><h4>Talk to us</h4><a href="#contact">Free page check</a><a href="#contact" id="f-wa2">WhatsApp</a><a href="#" id="f-fb" hidden>Facebook</a><a href="#" id="f-ig" hidden>Instagram</a><a href="#" id="f-ch" hidden rel="noopener">WhatsApp community</a><a href="#" id="f-pay" hidden rel="noopener">Pay an invoice</a><a href="/privacy">Privacy</a></div>
 </div>
 <div class="wrap fb"><span>© <span id="yr">2026</span> FernFlow</span><span>Made in the Garden Route forest</span></div>
 </footer>
@@ -678,17 +678,16 @@ const SITE = {
   facebook: "",             // full link to the Facebook page; left empty, it's not shown
   spots: 3,                 // founding-offer places left (half price first month); 0 hides the offer
   offerEnds: "2026-12-31",  // last day of the founding offer (year-month-day); after it, the offer hides by itself
-  channel: "",              // WhatsApp channel invite link, e.g. "https://whatsapp.com/channel/..."; left empty, it's not shown
+  community: "",            // WhatsApp community invite link, e.g. "https://chat.whatsapp.com/..."; left empty, it's not shown
   pay: ""                   // online payment page for invoices (e.g. a Yoco Payment Page link); left empty, it's not shown
 };
-/* Discount codes (for example the monthly code on the WhatsApp channel).
-   off  = percent off the FIRST month's fee, for new clients, one per business
-   ends = last day the code works (year-month-day); after it, the code stops by itself
-   Codes never come off the ad budget or Meta Verified, and can't be added to the
-   founding offer: the client gets whichever saves more. Add a new line for each new code. */
-const CODES = [
- { code: "WHATSAPP10", off: 10, ends: "2026-12-31" }
-];
+/* Discount codes are for members of the FernFlow WhatsApp community. Clients type the code
+   and it comes through in their WhatsApp message; Luzaan checks they're a member and confirms.
+   Leave this list EMPTY to keep codes members-only: anything listed here can be seen in the
+   page's source. A code listed here shows its discount in the plan builder, like this:
+     { code: "WHATSAPP10", off: 10, ends: "2026-12-31" }
+   off = percent off the first month's fee; ends = last day it works. */
+const CODES = [];
 /* views and kpi are EXAMPLE numbers for the growth charts: weekly views after six months,
    then profile visits, messages and new customers a month */
 const START = 1036;         // example weekly views before FernFlow
@@ -1159,10 +1158,10 @@ const updPlan = () => {
   if (d && d.kind === "code") sub += '<p class="fo"><span>First month with code ' + cd.code + '</span><b>' + fmtR(Math.round(c.month - d.save)) + '</b></p>';
   const cst = $("p-cst");
   cst.className = "cst" + (cd && cd.ok ? " ok" : "");
-  if (!cd) cst.innerHTML = SITE.channel ? 'New codes each month on our <a href="' + SITE.channel + '" target="_blank" rel="noopener">WhatsApp channel</a>.' : '';
+  if (!cd) cst.innerHTML = SITE.community ? 'Members of our <a href="' + SITE.community + '" target="_blank" rel="noopener">WhatsApp community</a> get a new code each month.' : '';
   else if (cd.ok) cst.innerHTML = '<b>' + cd.code + '</b> works: ' + cd.off + '% off your first month\'s fee.' + (d && d.codeLoses ? ' It can\'t be added to the founding offer, which saves you more, so you get that instead.' : '');
   else if (cd.known) cst.textContent = 'This code has ended. Send it anyway and Luzaan will let you know.';
-  else cst.textContent = 'Luzaan will check this code and confirm it on WhatsApp.';
+  else cst.textContent = 'Codes are for members of our WhatsApp community. Luzaan will check yours and confirm your discount on WhatsApp.';
   sub += '<p><span>About ' + fmtR(c.month / 30) + ' a day for a page that\'s always looked after</span></p>';
   $("r-sub").innerHTML = sub;
   EXTRAS.forEach(x => {
@@ -1244,7 +1243,7 @@ if (SITE.whatsapp) { $("c-wa").textContent = fmt(SITE.whatsapp); $("c-wa").href 
 if (SITE.email) { $("c-em").textContent = SITE.email; $("c-em").href = "mailto:" + SITE.email; $("r-em").hidden = false; }
 if (SITE.instagram) { const ig = "https://www.instagram.com/" + SITE.instagram; $("c-ig").textContent = "@" + SITE.instagram; $("c-ig").href = $("f-ig").href = ig; $("r-ig").hidden = $("f-ig").hidden = false; }
 if (SITE.facebook) { $("c-fb").href = $("f-fb").href = SITE.facebook; $("r-fb").hidden = $("f-fb").hidden = false; }
-if (SITE.channel) { $("c-ch").href = $("f-ch").href = SITE.channel; $("c-ch").target = $("f-ch").target = "_blank"; $("r-ch").hidden = $("f-ch").hidden = false; }
+if (SITE.community) { $("c-ch").href = $("f-ch").href = SITE.community; $("c-ch").target = $("f-ch").target = "_blank"; $("r-ch").hidden = $("f-ch").hidden = false; }
 if (SITE.pay) {
   $("c-pay").href = $("f-pay").href = SITE.pay; $("c-pay").target = $("f-pay").target = "_blank"; $("r-pay").hidden = $("f-pay").hidden = false;
   $("faq-pay").insertAdjacentHTML("beforeend", ' Pay securely online by card or instant EFT, with the link on your invoice or <a href="' + SITE.pay + '" target="_blank" rel="noopener">here</a>. Cards from outside South Africa work too.');
