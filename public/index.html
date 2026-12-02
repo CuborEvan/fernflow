@@ -393,6 +393,14 @@ footer{background:var(--green2);color:#B4C7BA;font-size:14.5px}
 .rcpt .opt{color:#A9BDB2}
 .rcpt .row .btn{flex:1 1 auto}
 .pst{font-size:13.5px;color:#C9D8CE;min-height:0}
+.cst{font-size:13.5px;line-height:1.45;color:#A9BDB2;margin-top:-8px}
+.cst:empty{display:none}
+.cst a{color:var(--gold2);font-weight:600;text-underline-offset:3px}
+.cst.ok{color:#9FC3A8}
+.cst.ok b{color:var(--gold2);font-weight:600;letter-spacing:.02em}
+#p-code,#f-code{text-transform:uppercase;letter-spacing:.04em}
+#p-code::placeholder,#f-code::placeholder{text-transform:none;letter-spacing:0}
+.xi.bud output{min-width:66px}
 .pst:empty{display:none}
 .fine{margin:0;padding:14px 0 0 18px;border-top:1px solid rgba(231,212,168,.14);font-size:13px;color:#A9BDB2;display:flex;flex-direction:column;gap:6px}
 .mini{display:none}
@@ -572,9 +580,11 @@ footer{background:var(--green2);color:#B4C7BA;font-size:14.5px}
 <div class="tot"><span class="tl">Total</span><b><span id="r-tot">R2,500</span><small>/ month</small></b></div>
 <div class="sub" id="r-sub"></div>
 <label for="p-biz"><span>Business name <span class="opt">optional</span></span><input id="p-biz" autocomplete="organization" placeholder="Forest Edge Guesthouse"></label>
+<label for="p-code"><span>Discount code <span class="opt">optional</span></span><input id="p-code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="Type your code"></label>
+<p class="cst" id="p-cst" aria-live="polite"></p>
 <div class="row"><a class="btn b-gold b-wa" id="p-send" href="#plan"><svg aria-hidden="true"><use href="#wa"/></svg>Send this plan</a><button class="btn b-ghost" type="button" id="p-copy">Copy</button></div>
 <p class="pst" id="p-status" aria-live="polite"></p>
-<ul class="fine"><li>Prices are in South African rand (ZAR). Paid upfront on the 1st. Month to month, with one month's notice.</li><li>Ad money for boosted posts and Meta Verified are paid by you, straight to Meta. Our fee covers our work.</li></ul>
+<ul class="fine"><li>Prices are in South African rand (ZAR). Paid upfront on the 1st. Month to month, with one month's notice.</li><li>Ad budget and Meta Verified: FernFlow pays Meta for you and adds it to your monthly invoice at cost, so you get one bill.</li><li>The founding offer and discount codes come off our fee only, for new clients, one per business.</li></ul>
 </aside>
 </div>
 </div>
@@ -591,6 +601,7 @@ footer{background:var(--green2);color:#B4C7BA;font-size:14.5px}
 </div>
 <div class="faq">
 <details><summary>My business isn't in South Africa. Can you still help?</summary><p>Yes. Everything is done online, through WhatsApp and Meta Business Suite, so your business can be anywhere. Prices are in South African rand, and your posts go out at the right times for your time zone.</p></details>
+<details><summary>How do I pay?</summary><p id="faq-pay">You get one invoice on WhatsApp each month, paid upfront by the 1st. It covers our fee and, if you have them, your ad budget and Meta Verified, which FernFlow pays to Meta for you. One bill, and nothing to sort out with Meta yourself.</p></details>
 <details><summary>Do I give you my password?</summary><p>No. You add FernFlow to your page through Meta Business Suite, and you can remove access any time.</p></details>
 <details><summary>Where do the photos come from?</summary><p>From you. Real photos of your business work best; send them on WhatsApp whenever you take them.</p></details>
 <details><summary>Can I check posts before they go out?</summary><p>Yes. You get the month's posts in one message to approve or change, then you can forget about them.</p></details>
@@ -617,6 +628,8 @@ footer{background:var(--green2);color:#B4C7BA;font-size:14.5px}
 <p id="r-em" hidden>Email <a id="c-em" href="#contact"></a></p>
 <p id="r-ig" hidden>Instagram <a id="c-ig" href="#contact"></a></p>
 <p id="r-fb" hidden>Facebook <a id="c-fb" href="#contact">FernFlow</a></p>
+<p id="r-ch" hidden>WhatsApp channel <a id="c-ch" href="#contact" rel="noopener">monthly codes and tips</a></p>
+<p id="r-pay" hidden>Clients <a id="c-pay" href="#contact" rel="noopener">pay an invoice online</a></p>
 </div>
 </div>
 <form id="f" novalidate>
@@ -625,6 +638,7 @@ footer{background:var(--green2);color:#B4C7BA;font-size:14.5px}
 <label class="full" for="f-link">Facebook or Instagram link<input id="f-link" inputmode="url" placeholder="facebook.com/yourbusiness"></label>
 <label for="f-pkg">Package<select id="f-pkg"><option>Not sure yet</option><option>Sprout</option><option>Frond</option><option>Grove</option></select></label>
 <label for="f-lang">Language<select id="f-lang"><option>English</option><option>Afrikaans</option></select></label>
+<label class="full" for="f-code"><span>Discount code <span class="opt">optional</span></span><input id="f-code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="Type your code"></label>
 <p class="msg" id="f-msg" aria-live="polite"></p>
 <div class="row full"><a class="btn b-green" id="f-send" href="#contact">Send on WhatsApp<svg aria-hidden="true"><use href="#ar"/></svg></a><button class="btn b-line" type="button" id="f-copy">Copy message</button></div>
 <p class="status" id="f-status" aria-live="polite"></p>
@@ -640,7 +654,7 @@ footer{background:var(--green2);color:#B4C7BA;font-size:14.5px}
 <div class="wrap fg">
 <div><a class="logo" href="#top"><svg aria-hidden="true"><use href="#mk"/></svg><span><b>Fern</b>Flow</span></a><p>Calm, consistent social media for small businesses, wherever they are. Run from the Garden Route, South Africa.</p></div>
 <div><h4>Explore</h4><a href="#how">How it works</a><a href="#results">Results</a><a href="#work">Our work</a><a href="#packages">Packages</a><a href="#plan">Your plan</a><a href="#about">About</a></div>
-<div><h4>Talk to us</h4><a href="#contact">Free page check</a><a href="#contact" id="f-wa2">WhatsApp</a><a href="#" id="f-fb" hidden>Facebook</a><a href="#" id="f-ig" hidden>Instagram</a><a href="/privacy">Privacy</a></div>
+<div><h4>Talk to us</h4><a href="#contact">Free page check</a><a href="#contact" id="f-wa2">WhatsApp</a><a href="#" id="f-fb" hidden>Facebook</a><a href="#" id="f-ig" hidden>Instagram</a><a href="#" id="f-ch" hidden rel="noopener">WhatsApp channel</a><a href="#" id="f-pay" hidden rel="noopener">Pay an invoice</a><a href="/privacy">Privacy</a></div>
 </div>
 <div class="wrap fb"><span>© <span id="yr">2026</span> FernFlow</span><span>Made in the Garden Route forest</span></div>
 </footer>
@@ -655,6 +669,7 @@ footer{background:var(--green2);color:#B4C7BA;font-size:14.5px}
    see which button a new client used:
      FF-HERO  big button at the top      FF-PLAN   "Build your plan"
      FF-CHAT  floating chat button       FF-CHECK  free page check form
+   If a client types a discount code, it's in the message too.
    ===================================================================== */
 const SITE = {
   whatsapp: "27607032347",  // Luzaan's WhatsApp: 27, then the number without its first 0
@@ -662,8 +677,18 @@ const SITE = {
   instagram: "",            // handle without the @, e.g. "fernflow.gr"; left empty, it's not shown
   facebook: "",             // full link to the Facebook page; left empty, it's not shown
   spots: 3,                 // founding-offer places left (half price first month); 0 hides the offer
-  offerEnds: "2026-12-31"   // last day of the founding offer (year-month-day); after it, the offer hides by itself
+  offerEnds: "2026-12-31",  // last day of the founding offer (year-month-day); after it, the offer hides by itself
+  channel: "",              // WhatsApp channel invite link, e.g. "https://whatsapp.com/channel/..."; left empty, it's not shown
+  pay: ""                   // online payment page for invoices (e.g. a Yoco Payment Page link); left empty, it's not shown
 };
+/* Discount codes (for example the monthly code on the WhatsApp channel).
+   off  = percent off the FIRST month's fee, for new clients, one per business
+   ends = last day the code works (year-month-day); after it, the code stops by itself
+   Codes never come off the ad budget or Meta Verified, and can't be added to the
+   founding offer: the client gets whichever saves more. Add a new line for each new code. */
+const CODES = [
+ { code: "WHATSAPP10", off: 10, ends: "2026-12-31" }
+];
 /* views and kpi are EXAMPLE numbers for the growth charts: weekly views after six months,
    then profile visits, messages and new customers a month */
 const START = 1036;         // example weekly views before FernFlow
@@ -673,13 +698,15 @@ const PKGS = [
  { name: "Frond", price: 2500, posts: 12, views: 10460, kpi: [527, 46, 9], rec: true, fit: "For busy owners who want customers answered.", items: ["12 posts a month", "Weekly Stories", "Daily replies to comments and messages", "Monthly report"] },
  { name: "Grove", price: 3500, posts: 16, views: 19640, kpi: [1236, 112, 22], fit: "For businesses ready to grow fast.", items: ["16 posts a month, with Reels", "Daily Stories and replies", "Help with paid ads", "Monthly report and planning call"] }
 ];
-/* per: "each" = add as many as you like each month (up to max), "month" = monthly add-on, "once" = once-off */
+/* per: "each" = add as many as you like each month (up to max), "month" = monthly add-on, "once" = once-off,
+   "budget" = money passed on to Meta, in steps of price (up to max steps); no discounts apply to it */
 const EXTRAS = [
  { id: "post", name: "Extra post", af: "Ekstra plasing", note: "One more designed and scheduled post", price: 150, per: "each", max: 8 },
  { id: "reel", name: "Extra Reel", af: "Ekstra Reel", note: "A short video made from your own clips", price: 250, per: "each", max: 4 },
  { id: "give", name: "Giveaway", af: "Kompetisie", note: "Planned, posted and run for you; you supply the prize", price: 400, per: "each", max: 2 },
  { id: "ads", name: "Ads help", af: "Hulp met advertensies", note: "Set up and watch your boosted posts", price: 500, per: "month", incl: "Grove" },
- { id: "tick", name: "Blue tick setup", af: "Blou regmerkie-opstelling", note: "Help applying for Meta Verified", price: 250, per: "once" },
+ { id: "budget", name: "Ad budget", af: "Advertensiebegroting", note: "Spent on your ads. FernFlow pays Meta, so it's on your one invoice", price: 500, per: "budget", max: 10 },
+ { id: "tick", name: "Blue tick setup", af: "Blou regmerkie-opstelling", note: "Help applying for Meta Verified; Meta's monthly fee is added to your invoice at cost", price: 250, per: "once" },
  { id: "setup", name: "Page setup or refresh", af: "Bladsy-opstelling", note: "A new page, or a tidy-up of an old one", price: 750, per: "once" }
 ];
 /* ===================== end of the edit block ===================== */
@@ -1053,24 +1080,46 @@ const sio = new IntersectionObserver(es => es.forEach(e => {
 
 /* ---------- plan builder ---------- */
 const plan = { k: 1, qty: {}, on: {}, lang: "Both" };
-EXTRAS.forEach(x => { if (x.per === "each") plan.qty[x.id] = 0; else plan.on[x.id] = false; });
+const STEP = x => x.per === "each" || x.per === "budget";
+EXTRAS.forEach(x => { if (STEP(x)) plan.qty[x.id] = 0; else plan.on[x.id] = false; });
 $("pick").innerHTML = PKGS.map((p, i) => '<label><input type="radio" name="pk" value="' + i + '"' + (i === plan.k ? ' checked' : '') + '><span class="rb" aria-hidden="true"></span><b>' + p.name + '</b><span class="pp">' + fmtR(p.price) + '</span><span class="ps">' + p.posts + ' posts<span class="am"> a month</span></span>' + (p.rec ? '<span class="rc">Most popular</span>' : '') + '</label>').join('');
-$("xl").innerHTML = EXTRAS.map(x => '<div class="xi" data-x="' + x.id + '"><p>' + x.name + '<span>' + x.note + '</span><em>' + fmtR(x.price) + (x.per === "each" ? ' each' : x.per === "month" ? ' a month' : ' once-off') + '</em></p>' +
-  (x.per === "each"
+$("xl").innerHTML = EXTRAS.map(x => '<div class="xi' + (x.per === "budget" ? ' bud' : '') + '" data-x="' + x.id + '"><p>' + x.name + '<span>' + x.note + '</span><em>' + (x.per === "budget" ? 'In ' + fmtR(x.price) + ' steps, a month' : fmtR(x.price) + (x.per === "each" ? ' each' : x.per === "month" ? ' a month' : ' once-off')) + '</em></p>' +
+  (STEP(x)
     ? '<div class="stepper" role="group" aria-label="' + x.name + '"><button type="button" data-d="-1" aria-label="One less ' + x.name.toLowerCase() + '">−</button><output aria-live="polite">0</output><button type="button" data-d="1" aria-label="One more ' + x.name.toLowerCase() + '">+</button></div>'
     : '<label class="sw"><input type="checkbox" data-t="' + x.id + '"><i aria-hidden="true"></i><span class="vh">' + x.name + '</span></label>') + '</div>').join('');
 const calc = () => {
   const p = PKGS[plan.k], lines = [{ t: p.name + " package", a: p.price }];
-  let month = p.price, once = 0;
+  let month = p.price, once = 0, pass = 0;
   EXTRAS.forEach(x => {
-    if (x.per === "each") { const q = plan.qty[x.id]; if (q) { lines.push({ x, q, t: x.name + " × " + q, a: q * x.price }); month += q * x.price; } }
+    if (x.per === "budget") { const a = plan.qty[x.id] * x.price; if (a) { lines.push({ x, t: x.name + " (paid to Meta)", a, pass: true }); pass += a; } }
+    else if (x.per === "each") { const q = plan.qty[x.id]; if (q) { lines.push({ x, q, t: x.name + " × " + q, a: q * x.price }); month += q * x.price; } }
     else if (x.incl === p.name) lines.push({ x, t: x.name, inc: true });
     else if (plan.on[x.id]) {
       if (x.per === "month") { month += x.price; lines.push({ x, t: x.name, a: x.price }); }
       else { once += x.price; lines.push({ x, t: x.name + " (once-off)", a: x.price, once: true }); }
     }
   });
-  return { p, lines, month, once };
+  return { p, lines, fee: month, pass, month: month + pass, once };
+};
+/* discount codes */
+const normC = v => v.toUpperCase().replace(/[^A-Z0-9]/g, "");
+const getCode = v => {
+  const k = normC(v); if (!k) return null;
+  const c = CODES.find(z => normC(z.code) === k);
+  if (!c) return { code: k, ok: false, known: false };
+  const live = !c.ends || Date.now() <= new Date(c.ends + "T23:59:59+02:00").getTime();
+  return { code: c.code, off: c.off, ok: live, known: true };
+};
+/* first month: founding offer or code, whichever saves more; never on the ad budget */
+const deal = (c, cd) => {
+  const fo = OFFER ? c.fee / 2 : 0, cs = cd && cd.ok ? c.fee * cd.off / 100 : 0;
+  if (!fo && !cs) return null;
+  return fo >= cs ? { kind: "offer", save: fo, codeLoses: cs > 0 } : { kind: "code", save: cs };
+};
+const codeNote = (cd, d, af) => {
+  if (!cd) return "";
+  if (cd.ok) return (af ? " (" + cd.off + "% af die eerste maand se fooi)" : " (" + cd.off + "% off the first month's fee)");
+  return "";
 };
 let shownTot = PKGS[plan.k].price, lastKey = "";
 const totEl = $("r-tot");
@@ -1087,9 +1136,12 @@ const planMsg = () => {
   const L = af ? ["Hallo Luzaan! Ek wil graag met FernFlow begin.", "Besigheid: ", "Pakket: ", " per maand", "ingesluit", " eenmalig", "Totaal: ", "Plasings in: ", "Is daar nog 'n stigtersaanbod-plek oop?", "Verw: FF-PLAN"]
                : ["Hi Luzaan! I'd like to start with FernFlow.", "Business: ", "Package: ", " a month", "included", " once-off", "Total: ", "Posts in: ", "Is a founding offer spot still open?", "Ref: FF-PLAN"];
   const langT = { English: af ? "Engels" : "English", Afrikaans: "Afrikaans", Both: af ? "Engels en Afrikaans" : "English and Afrikaans" }[plan.lang];
+  const cd = getCode($("p-code").value);
   let m = L[0] + (biz ? "\n" + L[1] + biz : "") + "\n" + L[2] + c.p.name + ", " + fmtR(c.p.price) + L[3];
-  c.lines.slice(1).forEach(l => { const nm = af ? l.x.af : l.x.name; m += "\n+ " + nm + (l.q ? " × " + l.q : "") + ": " + (l.inc ? L[4] : fmtR(l.a) + (l.once ? L[5] : "")); });
+  c.lines.slice(1).forEach(l => { const nm = (af ? l.x.af : l.x.name) + (l.pass ? (af ? " (aan Meta betaal)" : " (paid to Meta)") : ""); m += "\n+ " + nm + (l.q ? " × " + l.q : "") + ": " + (l.inc ? L[4] : fmtR(l.a) + (l.once ? L[5] : "")); });
+  if (plan.on.tick) m += "\n" + (af ? "+ Meta Verified: Meta se maandelikse fooi, teen koste" : "+ Meta Verified: Meta's monthly fee, at cost");
   m += "\n" + L[6] + fmtR(c.month) + L[3] + (c.once ? " (+ " + fmtR(c.once) + L[5] + ")" : "");
+  if (cd) m += "\n" + (af ? "Kode: " : "Code: ") + cd.code + codeNote(cd, null, af);
   m += "\n" + L[7] + langT + (OFFER ? "\n" + L[8] : "") + "\n" + L[9];
   return m;
 };
@@ -1102,14 +1154,22 @@ const updPlan = () => {
   $("mini-t").textContent = fmtR(c.month);
   let sub = '';
   if (c.once) sub += '<p><span>Once-off, first month</span><b>' + fmtR(c.once) + '</b></p>';
-  if (OFFER) sub += '<p class="fo"><span>First month with the founding offer' + (offerDate ? ' (until ' + offerDate + ')' : '') + '</span><b>' + fmtR(Math.round(c.month / 2)) + '</b></p>';
+  const cd = getCode($("p-code").value), d = deal(c, cd);
+  if (d && d.kind === "offer") sub += '<p class="fo"><span>First month with the founding offer' + (offerDate ? ' (until ' + offerDate + ')' : '') + '</span><b>' + fmtR(Math.round(c.month - d.save)) + '</b></p>';
+  if (d && d.kind === "code") sub += '<p class="fo"><span>First month with code ' + cd.code + '</span><b>' + fmtR(Math.round(c.month - d.save)) + '</b></p>';
+  const cst = $("p-cst");
+  cst.className = "cst" + (cd && cd.ok ? " ok" : "");
+  if (!cd) cst.innerHTML = SITE.channel ? 'New codes each month on our <a href="' + SITE.channel + '" target="_blank" rel="noopener">WhatsApp channel</a>.' : '';
+  else if (cd.ok) cst.innerHTML = '<b>' + cd.code + '</b> works: ' + cd.off + '% off your first month\'s fee.' + (d && d.codeLoses ? ' It can\'t be added to the founding offer, which saves you more, so you get that instead.' : '');
+  else if (cd.known) cst.textContent = 'This code has ended. Send it anyway and Luzaan will let you know.';
+  else cst.textContent = 'Luzaan will check this code and confirm it on WhatsApp.';
   sub += '<p><span>About ' + fmtR(c.month / 30) + ' a day for a page that\'s always looked after</span></p>';
   $("r-sub").innerHTML = sub;
   EXTRAS.forEach(x => {
     const row = document.querySelector('.xi[data-x="' + x.id + '"]');
-    if (x.per === "each") {
+    if (STEP(x)) {
       const q = plan.qty[x.id], bs = row.querySelectorAll("button");
-      row.querySelector("output").textContent = q; bs[0].disabled = q <= 0; bs[1].disabled = q >= x.max;
+      row.querySelector("output").textContent = x.per === "budget" ? fmtR(q * x.price) : q; bs[0].disabled = q <= 0; bs[1].disabled = q >= x.max;
     } else {
       const inp = row.querySelector("input"), inc = x.incl === c.p.name;
       inp.disabled = inc; inp.checked = inc || plan.on[x.id]; row.classList.toggle("inc", inc);
@@ -1123,12 +1183,15 @@ $("pick").addEventListener("change", e => pickPkg(+e.target.value));
 $("xl").addEventListener("click", e => {
   const b = e.target.closest("button[data-d]"); if (!b) return;
   const id = b.closest(".xi").dataset.x, x = EXTRAS.find(z => z.id === id);
-  plan.qty[id] = Math.max(0, Math.min(x.max, plan.qty[id] + +b.dataset.d)); updPlan();
+  plan.qty[id] = Math.max(0, Math.min(x.max, plan.qty[id] + +b.dataset.d));
+  if (x.per === "budget" && plan.qty[id]) plan.on.ads = true;   // someone has to run the ads: Ads help comes with a budget
+  updPlan();
 });
-$("xl").addEventListener("change", e => { const t = e.target.dataset.t; if (t) { plan.on[t] = e.target.checked; updPlan(); } });
+$("xl").addEventListener("change", e => { const t = e.target.dataset.t; if (t) { plan.on[t] = e.target.checked; if (t === "ads" && !e.target.checked) plan.qty.budget = 0; updPlan(); } });
 const LNOTE = { English: "Posts in English. Your WhatsApp message will be in English.", Afrikaans: "Plasings in Afrikaans. Jou WhatsApp-boodskap sal in Afrikaans wees.", Both: "Posts in both languages. Your WhatsApp message will be in English." };
 document.querySelectorAll('input[name="lang"]').forEach(r => r.addEventListener("change", () => { plan.lang = r.value; $("lnote").textContent = LNOTE[r.value]; updPlan(); }));
 $("p-biz").addEventListener("input", updPlan);
+$("p-code").addEventListener("input", updPlan);
 $("p-copy").addEventListener("click", () => {
   const m = planMsg(), st = $("p-status");
   if (navigator.clipboard) navigator.clipboard.writeText(m).then(() => { st.textContent = "Plan copied. Paste it into WhatsApp."; }).catch(() => { st.textContent = m; });
@@ -1181,18 +1244,23 @@ if (SITE.whatsapp) { $("c-wa").textContent = fmt(SITE.whatsapp); $("c-wa").href 
 if (SITE.email) { $("c-em").textContent = SITE.email; $("c-em").href = "mailto:" + SITE.email; $("r-em").hidden = false; }
 if (SITE.instagram) { const ig = "https://www.instagram.com/" + SITE.instagram; $("c-ig").textContent = "@" + SITE.instagram; $("c-ig").href = $("f-ig").href = ig; $("r-ig").hidden = $("f-ig").hidden = false; }
 if (SITE.facebook) { $("c-fb").href = $("f-fb").href = SITE.facebook; $("r-fb").hidden = $("f-fb").hidden = false; }
+if (SITE.channel) { $("c-ch").href = $("f-ch").href = SITE.channel; $("c-ch").target = $("f-ch").target = "_blank"; $("r-ch").hidden = $("f-ch").hidden = false; }
+if (SITE.pay) {
+  $("c-pay").href = $("f-pay").href = SITE.pay; $("c-pay").target = $("f-pay").target = "_blank"; $("r-pay").hidden = $("f-pay").hidden = false;
+  $("faq-pay").insertAdjacentHTML("beforeend", ' Pay securely online by card or instant EFT, with the link on your invoice or <a href="' + SITE.pay + '" target="_blank" rel="noopener">here</a>. Cards from outside South Africa work too.');
+}
 $("yr").textContent = new Date().getFullYear();
 const sel = $("f-pkg"), flang = $("f-lang"), send = $("f-send"), stat = $("f-status");
 const msg = () => {
-  const n = $("f-name").value.trim(), b = $("f-biz").value.trim(), l = $("f-link").value.trim(), p = sel.value;
+  const n = $("f-name").value.trim(), b = $("f-biz").value.trim(), l = $("f-link").value.trim(), p = sel.value, cd = getCode($("f-code").value);
   if (flang.value === "Afrikaans") return "Hallo Luzaan! Ek wil graag 'n gratis bladsy-ondersoek hê" + (b ? " vir " + b : "") + "." + (l ? "\nOns bladsy: " + l : "") +
-    (p !== "Not sure yet" ? "\nEk stel belang in die " + p + "-pakket." : "\nEk is nog nie seker watter pakket nie.") + (n ? "\nDankie, " + n : "") + "\nVerw: FF-CHECK";
+    (p !== "Not sure yet" ? "\nEk stel belang in die " + p + "-pakket." : "\nEk is nog nie seker watter pakket nie.") + (cd ? "\nKode: " + cd.code + codeNote(cd, null, true) : "") + (n ? "\nDankie, " + n : "") + "\nVerw: FF-CHECK";
   return "Hi Luzaan! I'd like a free page check" + (b ? " for " + b : "") + "." + (l ? "\nOur page: " + l : "") +
-    (p !== "Not sure yet" ? "\nI'm interested in the " + p + " package." : "\nI'm not sure which package yet.") + (n ? "\nThanks, " + n : "") + "\nRef: FF-CHECK";
+    (p !== "Not sure yet" ? "\nI'm interested in the " + p + " package." : "\nI'm not sure which package yet.") + (cd ? "\nCode: " + cd.code + codeNote(cd, null, false) : "") + (n ? "\nThanks, " + n : "") + "\nRef: FF-CHECK";
 };
 const mark = p => document.querySelectorAll(".pkg").forEach(c => c.classList.toggle("on", c.dataset.name === p));
 const build = () => { const m = msg(); $("f-msg").textContent = m; send.href = SITE.whatsapp ? "https://wa.me/" + SITE.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(m) : "#contact"; };
-["f-name", "f-biz", "f-link"].forEach(id => $(id).addEventListener("input", build));
+["f-name", "f-biz", "f-link", "f-code"].forEach(id => $(id).addEventListener("input", build));
 sel.addEventListener("change", () => { mark(sel.value); build(); });
 flang.addEventListener("change", build);
 document.querySelectorAll("[data-pkg]").forEach(a => a.addEventListener("click", () => { sel.value = a.dataset.pkg; mark(a.dataset.pkg); build(); pickPkg(PKGS.findIndex(p => p.name === a.dataset.pkg)); }));
