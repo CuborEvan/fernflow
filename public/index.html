@@ -96,6 +96,15 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ap{background:var(--sage)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 48px;margin-bottom:52px}
 .head p{color:var(--soft);max-width:440px}
+.curbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:-28px 0 32px}
+.cur{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.cur .cl{font-size:13px;color:var(--soft);padding:0 6px 0 10px}
+.cur button{font:600 14px Inter,sans-serif;color:var(--ink);background:transparent;border:0;border-radius:999px;min-height:38px;padding:0 15px;cursor:pointer;transition:background .35s var(--e),color .35s var(--e)}
+.cur button span{font-weight:500;color:var(--soft);margin-left:3px;transition:color .35s var(--e)}
+.cur button[aria-pressed=true]{background:var(--green);color:var(--ivory)}
+.cur button[aria-pressed=true] span{color:var(--gold2)}
+.cur button:focus-visible{outline:2.5px solid var(--gold);outline-offset:2px}
+.uknote{font-size:14.5px;color:var(--soft);margin:0;max-width:440px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .pt{display:flex;flex-direction:column;gap:12px;padding:32px;border-radius:26px;background:var(--card);transition:transform .4s,box-shadow .4s}
 .pt:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(11,61,46,.35)}
@@ -527,6 +536,7 @@ footer{background:var(--green2);color:#B4C7BA;font-size:14.5px}
 <section class="band" id="packages">
 <div class="wrap">
 <div class="head"><div><p class="eb">Packages</p><h2>Three ways to grow.</h2></div><p>Facebook and Instagram, done for you. The bigger the package, the more your page grows; each picture shows it. Tap one to watch it grow again.</p></div>
+<div class="curbar"><div class="cur" role="group" aria-label="Currency"><span class="cl">Prices in</span><button type="button" data-cur="ZAR" aria-pressed="true">R<span>Rand</span></button><button type="button" data-cur="GBP" aria-pressed="false">£<span>Pounds</span></button></div><p class="uknote" hidden>Run from South Africa, just 1 to 2 hours ahead of UK time, so I'm working when you are.</p></div>
 <div class="pkgs" id="pkgs"></div>
 <div class="cmp">
 <h3>Compare packages</h3>
@@ -549,6 +559,7 @@ footer{background:var(--green2);color:#B4C7BA;font-size:14.5px}
 <section class="band plan" id="plan">
 <div class="wrap">
 <div class="head"><div><p class="eb">Your plan</p><h2>Build your plan.</h2></div><p>Pick a package, add any extras and see exactly what you'll pay each month. Then send it to Luzaan on WhatsApp in one tap.</p></div>
+<div class="curbar"><div class="cur" role="group" aria-label="Currency"><span class="cl">Prices in</span><button type="button" data-cur="ZAR" aria-pressed="true">R<span>Rand</span></button><button type="button" data-cur="GBP" aria-pressed="false">£<span>Pounds</span></button></div><p class="uknote" hidden>Run from South Africa, just 1 to 2 hours ahead of UK time, so I'm working when you are.</p></div>
 <div class="pbx">
 <div class="steps">
 <div class="stp">
@@ -584,7 +595,7 @@ footer{background:var(--green2);color:#B4C7BA;font-size:14.5px}
 <p class="cst" id="p-cst" aria-live="polite"></p>
 <div class="row"><a class="btn b-gold b-wa" id="p-send" href="#plan"><svg aria-hidden="true"><use href="#wa"/></svg>Send this plan</a><button class="btn b-ghost" type="button" id="p-copy">Copy</button></div>
 <p class="pst" id="p-status" aria-live="polite"></p>
-<ul class="fine"><li>Prices are in South African rand (ZAR). Paid upfront on the 1st. Month to month, with one month's notice.</li><li>Ad budget and Meta Verified: FernFlow pays Meta for you and adds it to your monthly invoice at cost, so you get one bill.</li><li>The founding offer and discount codes come off our fee only, for new clients, one per business. Codes are for members of our WhatsApp community.</li></ul>
+<ul class="fine"><li><span id="fine-cur">Prices are in South African rand (ZAR).</span> Paid upfront on the 1st. Month to month, with one month's notice.</li><li>Ad budget and Meta Verified: FernFlow pays Meta for you and adds it to your monthly invoice at cost, so you get one bill.</li><li>The founding offer and discount codes come off our fee only, for new clients, one per business. Codes are for members of our WhatsApp community.</li></ul>
 </aside>
 </div>
 </div>
@@ -600,7 +611,7 @@ footer{background:var(--green2);color:#B4C7BA;font-size:14.5px}
 <p>I write in English and Afrikaans, I answer my WhatsApps, and I look after your page like it's my own. My aim is simple: you stay with FernFlow because it's working, not because you're tied in.</p>
 </div>
 <div class="faq">
-<details><summary>My business isn't in South Africa. Can you still help?</summary><p>Yes. Everything is done online, through WhatsApp and Meta Business Suite, so your business can be anywhere. Prices are in South African rand, and your posts go out at the right times for your time zone.</p></details>
+<details><summary>My business isn't in South Africa. Can you still help?</summary><p>Yes. Everything is done online, through WhatsApp and Meta Business Suite, so your business can be anywhere. UK businesses see prices in pounds and everyone else in rand, and your posts go out at the right times for your time zone.</p></details>
 <details><summary>How do I pay?</summary><p id="faq-pay">You get one invoice on WhatsApp each month, paid upfront by the 1st. It covers our fee and, if you have them, your ad budget and Meta Verified, which FernFlow pays to Meta for you. One bill, and nothing to sort out with Meta yourself.</p></details>
 <details><summary>Do I give you my password?</summary><p>No. You add FernFlow to your page through Meta Business Suite, and you can remove access any time.</p></details>
 <details><summary>Where do the photos come from?</summary><p>From you. Real photos of your business work best; send them on WhatsApp whenever you take them.</p></details>
@@ -663,7 +674,8 @@ footer{background:var(--green2);color:#B4C7BA;font-size:14.5px}
 {
 /* =====================================================================
    EDIT HERE. Everything Luzaan may want to change is in this block.
-   Prices are plain numbers in Rand. Change a number, save, publish.
+   Prices are plain numbers in Rand (UK prices in pounds are in GBP below).
+   Change a number, save, publish.
 
    Every WhatsApp message from the site ends with a Ref code, so you can
    see which button a new client used:
@@ -708,14 +720,46 @@ const EXTRAS = [
  { id: "tick", name: "Blue tick setup", af: "Blou regmerkie-opstelling", note: "Help applying for Meta Verified; Meta's monthly fee is added to your invoice at cost", price: 250, per: "once" },
  { id: "setup", name: "Page setup or refresh", af: "Bladsy-opstelling", note: "A new page, or a tidy-up of an old one", price: 750, per: "once" }
 ];
+/* UK prices in pounds. Visitors in the UK see these automatically (Cloudflare tells the site
+   which country they're in), and anyone can switch between R and £ above the packages.
+   They're set prices, not a conversion. A UK ad can link to the site with ?cur=gbp on the end. */
+const GBP = {
+  packages: { Sprout: 199, Frond: 299, Grove: 449 },
+  extras: { post: 19, reel: 35, give: 49, ads: 69, budget: 25, tick: 35, setup: 99 }
+};
 /* ===================== end of the edit block ===================== */
+/* ---------- currency: rand, or pounds for the UK ---------- */
+const UKCC = ["GB", "IM", "JE", "GG"];
+let CUR = UKCC.includes(window.FF_CC) ? "GBP" : "ZAR";
+try {
+  const q = (new URLSearchParams(location.search).get("cur") || "").toUpperCase(), sv = localStorage.getItem("ff-cur");
+  if (q === "GBP" || q === "ZAR") CUR = q; else if (sv === "GBP" || sv === "ZAR") CUR = sv;
+} catch (e) {}
+if (CUR === "GBP") {
+  PKGS.forEach(p => { if (GBP.packages[p.name] != null) p.price = GBP.packages[p.name]; });
+  EXTRAS.forEach(x => { if (GBP.extras[x.id] != null) x.price = GBP.extras[x.id]; });
+}
+document.documentElement.dataset.cur = CUR;
 const fmtN = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-const fmtR = n => "R" + fmtN(n);
+const fmtR = n => (CUR === "GBP" ? "£" : "R") + fmtN(n);
 const $ = id => document.getElementById(id);
 $("pkgs").innerHTML = PKGS.map((p, i) =>
   '<article class="pkg' + (p.rec ? ' rec' : '') + '" data-name="' + p.name + '"><div class="pfig" role="img" aria-label="' + p.name + ': ' + ['one young fern unrolling', 'a fern clump and a flowing stream', 'a full grove of ferns, light and a strong stream'][i] + '"><span class="tag">' + p.posts + ' posts a month</span>' + (p.rec ? '<span class="badge">Recommended</span>' : '') + '<canvas data-level="' + (i + 1) + '"></canvas><div class="pv"><span>Example weekly views</span><b data-from="' + START + '" data-to="' + p.views + '">' + fmtN(START) + '</b><i style="--w:' + (p.views / 200).toFixed(1) + '%"></i></div></div>' +
   '<div class="pb"><div class="pt2"><h3>' + p.name + '</h3><p class="price nowrap">' + fmtR(p.price) + ' <small>/ month</small></p></div><p class="fit">' + p.fit + '</p>' +
   '<ul>' + p.items.map(x => '<li>' + x + '</li>').join('') + '</ul><a class="btn ' + (p.rec ? 'b-gold' : 'b-green') + '" href="#plan" data-pkg="' + p.name + '">Choose ' + p.name + '<svg aria-hidden="true"><use href="#ar"/></svg></a></div></article>').join('');
+document.querySelectorAll(".cur button").forEach(b => {
+  b.setAttribute("aria-pressed", String(b.dataset.cur === CUR));
+  b.addEventListener("click", () => {
+    if (b.dataset.cur === CUR) return;
+    try { localStorage.setItem("ff-cur", b.dataset.cur); } catch (e) {}
+    const u = new URL(location.href);
+    u.searchParams.set("cur", b.dataset.cur.toLowerCase());
+    u.hash = b.closest("section").id;
+    location.replace(u.toString());
+  });
+});
+document.querySelectorAll(".uknote").forEach(n => { n.hidden = CUR !== "GBP"; });
+if (CUR === "GBP") $("fine-cur").textContent = "Prices are in British pounds (GBP).";
 document.querySelectorAll("[data-wv]").forEach(el => {
   const v = el.dataset.wv.split(",").map(Number);
   let d = "M0 " + v[3];
@@ -1189,6 +1233,7 @@ $("xl").addEventListener("click", e => {
 $("xl").addEventListener("change", e => { const t = e.target.dataset.t; if (t) { plan.on[t] = e.target.checked; if (t === "ads" && !e.target.checked) plan.qty.budget = 0; updPlan(); } });
 const LNOTE = { English: "Posts in English. Your WhatsApp message will be in English.", Afrikaans: "Plasings in Afrikaans. Jou WhatsApp-boodskap sal in Afrikaans wees.", Both: "Posts in both languages. Your WhatsApp message will be in English." };
 document.querySelectorAll('input[name="lang"]').forEach(r => r.addEventListener("change", () => { plan.lang = r.value; $("lnote").textContent = LNOTE[r.value]; updPlan(); }));
+if (CUR === "GBP") { const en = document.querySelector('input[name="lang"][value="English"]'); en.checked = true; plan.lang = "English"; $("lnote").textContent = LNOTE.English; updPlan(); }
 $("p-biz").addEventListener("input", updPlan);
 $("p-code").addEventListener("input", updPlan);
 $("p-copy").addEventListener("click", () => {
