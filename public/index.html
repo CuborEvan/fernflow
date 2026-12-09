@@ -92,7 +92,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hig:hover b{text-decoration-color:var(--gold2)}
 .hig svg{width:14px;height:14px;color:var(--gold2);transition:transform .45s var(--e)}
 .hig:hover svg{transform:translateX(3px)}
-.hig[hidden],.wig[hidden]{display:none}
+[hidden]{display:none!important}
 /* waves */
 .wv{position:absolute;left:0;right:0;bottom:-1px;height:54px;overflow:hidden;pointer-events:none;z-index:2}
 .wv svg{position:absolute;left:0;bottom:0;width:200%;height:100%;animation:wv 60s linear infinite}
@@ -457,7 +457,7 @@ footer{background:var(--green2);color:#B4C7BA;font-size:14.5px}
 <p class="lead">FernFlow plans, posts and answers on your Facebook and Instagram every week, so you can get on with running your business.</p>
 <div class="row"><a class="btn b-gold b-wa" id="h-wa" href="#contact"><svg aria-hidden="true"><use href="#wa"/></svg>Get a free page check</a><a class="btn b-ghost" href="#packages">See packages</a></div>
 <p class="offer"><i aria-hidden="true"></i><span><b>Founding offer:</b> half price on your first month for the first <b id="spots">3</b> businesses<span id="offer-end"></span>.</span></p>
-<a class="chip" href="#reviews"><span class="stars" aria-hidden="true"><svg><use href="#st"/></svg><svg><use href="#st"/></svg><svg><use href="#st"/></svg><svg><use href="#st"/></svg><svg><use href="#st"/></svg></span>5.0 from AuroSmart, our first client</a>
+<a class="chip" id="h-rv" href="#reviews" hidden><span class="stars" aria-hidden="true"><svg><use href="#st"/></svg><svg><use href="#st"/></svg><svg><use href="#st"/></svg><svg><use href="#st"/></svg><svg><use href="#st"/></svg></span><span id="h-rvt"></span></a>
 <a class="hig" id="h-ig" href="#contact" hidden rel="noopener">See our posts on Instagram <b id="h-igh"></b><svg aria-hidden="true"><use href="#ar"/></svg></a>
 <p class="where">For small businesses anywhere in the world, in English and Afrikaans. Run from the Garden Route, South Africa.</p>
 </div>
@@ -521,9 +521,9 @@ footer{background:var(--green2);color:#B4C7BA;font-size:14.5px}
 <div class="wv" aria-hidden="true"><svg class="b" viewBox="0 0 2880 54" preserveAspectRatio="none"><path data-wv="2880,720,8,24,54" style="fill:var(--sage)" d="M0 24H2880V54H0Z"/></svg><svg viewBox="0 0 2880 54" preserveAspectRatio="none"><path data-wv="2880,480,6,31,54" style="fill:var(--sage)" d="M0 31H2880V54H0Z"/></svg></div>
 </section>
 
-<section class="band wk" id="work">
+<section class="band wk" id="work" hidden>
 <div class="wrap">
-<div class="head"><div><p class="eb">Our work</p><h2>One week on AuroSmart's page.</h2></div><p>Real posts from the AuroSmart page we run, 16 to 22 November: a service, a lifestyle post, an installation, a question customers ask, a product and a weekly challenge that gets people commenting.</p></div>
+<div class="head"><div><p class="eb">Our work</p><h2>A week of real posts.</h2></div><p>Real posts from a page we run: a mix of services, products, questions customers ask and posts that get people commenting.</p></div>
 <div class="posts" id="posts"></div>
 <p class="wnote">Every client's posts are made around their own brand, photos and voice. Tap a post to pause it.</p>
 <a class="btn b-green wig" id="w-ig" href="#contact" hidden rel="noopener">See more on our Instagram<svg aria-hidden="true"><use href="#ar"/></svg></a>
@@ -531,13 +531,13 @@ footer{background:var(--green2);color:#B4C7BA;font-size:14.5px}
 <div class="wv" aria-hidden="true"><svg class="b" viewBox="0 0 2880 54" preserveAspectRatio="none"><path data-wv="2880,720,8,24,54" style="fill:var(--green)" d="M0 24H2880V54H0Z"/></svg><svg viewBox="0 0 2880 54" preserveAspectRatio="none"><path data-wv="2880,480,6,31,54" style="fill:var(--green)" d="M0 31H2880V54H0Z"/></svg></div>
 </section>
 
-<section class="band rv" id="reviews">
+<section class="band rv" id="reviews" hidden>
 <svg class="rvmk" aria-hidden="true"><use href="#mk"/></svg>
 <div class="wrap rvc">
 <p class="eb">Kind words</p>
 <div class="stars" role="img" aria-label="Rated 5 out of 5 stars"><svg><use href="#st"/></svg><svg><use href="#st"/></svg><svg><use href="#st"/></svg><svg><use href="#st"/></svg><svg><use href="#st"/></svg></div>
-<blockquote class="quote">“Luzaan has been running AuroSmart's Facebook and Instagram for about a month now, and I love what she's doing. Our posts go out every day, they look professional, and I don't have to worry about any of it. Highly recommended.”</blockquote>
-<div class="who"><i aria-hidden="true">E</i><p><b>Evan</b>Founder of AuroSmart, smart home installations in George</p></div>
+<blockquote class="quote" id="rv-q"></blockquote>
+<div class="who"><i aria-hidden="true" id="rv-i"></i><p><b id="rv-n"></b><span id="rv-b"></span></p></div>
 </div>
 <div class="wv" aria-hidden="true"><svg class="b" viewBox="0 0 2880 54" preserveAspectRatio="none"><path data-wv="2880,720,8,24,54" style="fill:var(--bg)" d="M0 24H2880V54H0Z"/></svg><svg viewBox="0 0 2880 54" preserveAspectRatio="none"><path data-wv="2880,480,6,31,54" style="fill:var(--bg)" d="M0 31H2880V54H0Z"/></svg></div>
 </section>
@@ -616,7 +616,7 @@ footer{background:var(--green2);color:#B4C7BA;font-size:14.5px}
 <div class="txt">
 <p class="eb">About</p>
 <h2>Hi, I'm Luzaan.</h2>
-<p>I run FernFlow from home in South Africa's Garden Route forest, and everything happens online, so your business can be anywhere. I already manage the Facebook and Instagram pages for AuroSmart, a smart home company in George, so I know what it takes to keep a small business page busy, week after week.</p>
+<p>I run FernFlow from home in South Africa's Garden Route forest, and everything happens online, so your business can be anywhere. I already run business Facebook and Instagram pages, so I know what it takes to keep a small business page busy, week after week.</p>
 <p>I write in English and Afrikaans, I answer my WhatsApps, and I look after your page like it's my own. My aim is simple: you stay with FernFlow because it's working, not because you're tied in.</p>
 </div>
 <div class="faq">
@@ -748,6 +748,16 @@ const REGIONS = {
   NZ:   { name: "New Zealand",       sym: "NZ$",  money: "New Zealand dollars (NZD)", pkg: [329, 529, 749], ext: [32, 59, 79, 115, 40, 59, 159] },
   INTL: { name: "Rest of the world", sym: "US$",  money: "US dollars (USD)",          pkg: [149, 239, 349], ext: [15, 29, 39, 55, 25, 29, 79] }
 };
+/* Client work under "Our work": short silent clips (.mp4) with a still picture (.jpg) of the
+   same name in public/work/. Each line: ["file name", "day", "what the post is"], e.g.
+   ["post-1", "Mon", "Weekend special"]. Only use posts the client has said you may show.
+   Left empty, the "Our work" section and its menu links are hidden. */
+const WORK = [];
+/* Client reviews. Real ones only, word for word, with the client's permission. The first one
+   shows in the reviews section, and the star rating appears at the top of the page. Left
+   empty, both are hidden. Example:
+   { quote: "Our page has never looked this good.", name: "Anna", biz: "Owner, Forest Edge Guesthouse", stars: 5 } */
+const REVIEWS = [];
 /* ===================== end of the edit block ===================== */
 /* ---------- prices by region: picked from the visitor's country, or chosen ---------- */
 const CC_ZONE = { ZA: "ZA", NA: "ZA", LS: "ZA", SZ: "ZA", GB: "GB", IM: "GB", JE: "GB", GG: "GB", US: "US", PR: "US", CA: "CA", AU: "AU", NZ: "NZ" };
@@ -1303,8 +1313,25 @@ else {
 }
 
 /* ---------- our work ---------- */
-const POSTS = [["3", "Mon", "Network security"], ["5", "Tue", "Away on holiday"], ["6", "Wed", "TV installation"], ["4", "Thu", "Customer FAQ"], ["1", "Fri", "Smart lights kit"], ["2", "Fri", "Weekly challenge"]];
-$("posts").innerHTML = POSTS.map(p => '<figure class="post"><button class="pm" type="button" aria-label="Pause or play the ' + p[2].toLowerCase() + ' post"><video muted loop playsinline preload="none" poster="work/post-' + p[0] + '.jpg" data-src="work/post-' + p[0] + '.mp4"></video></button><figcaption><span>' + p[1] + '</span>' + p[2] + '</figcaption></figure>').join('');
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const setWave = (sec, fill) => sec.querySelectorAll(".wv path").forEach(w => { w.style.fill = fill; });
+if (WORK.length) {
+  $("work").hidden = false;
+  $("posts").innerHTML = WORK.map(p => '<figure class="post"><button class="pm" type="button" aria-label="Pause or play the ' + esc(p[2]).toLowerCase() + ' post"><video muted loop playsinline preload="none" poster="work/' + esc(p[0]) + '.jpg" data-src="work/' + esc(p[0]) + '.mp4"></video></button><figcaption><span>' + esc(p[1]) + '</span>' + esc(p[2]) + '</figcaption></figure>').join('');
+} else {
+  document.querySelectorAll('a[href="#work"]').forEach(a => { a.hidden = true; });
+}
+if (REVIEWS.length) {
+  const r = REVIEWS[0], avg = REVIEWS.reduce((t, x) => t + (x.stars || 5), 0) / REVIEWS.length;
+  $("reviews").hidden = false;
+  $("rv-q").textContent = "\u201C" + r.quote + "\u201D";
+  $("rv-n").textContent = r.name; $("rv-b").textContent = r.biz || ""; $("rv-i").textContent = (r.name || "?").charAt(0).toUpperCase();
+  $("h-rvt").textContent = avg.toFixed(1) + " from " + (REVIEWS.length === 1 ? (r.biz || r.name).replace(/^Owner,\s*/i, "") : REVIEWS.length + " clients");
+  $("h-rv").hidden = false;
+}
+/* keep the wavy edges matching whatever section comes next */
+if ($("work").hidden) setWave($("results"), $("reviews").hidden ? "var(--bg)" : "var(--green)");
+else if ($("reviews").hidden) setWave($("work"), "var(--bg)");
 const vids = [...document.querySelectorAll(".post video")];
 const playV = v => { if (!v.src) v.src = v.dataset.src; const pr = v.play(); if (pr) pr.catch(() => {}); };
 if (!reduce) { const vio2 = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !v.dataset.paused) playV(v); else v.pause(); }), { threshold: 0.55 }); vids.forEach(v => vio2.observe(v)); }
