@@ -87,6 +87,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .chip{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;text-decoration:none;font-size:14px;color:#DCE6DE;padding:8px 14px 8px 12px;border-radius:999px;background:rgba(244,239,227,.07);box-shadow:inset 0 0 0 1px rgba(231,212,168,.2);transition:background .3s}
 .chip:hover{background:rgba(244,239,227,.13)}
 .where{font-size:14px;color:#B4C7BA}
+.hig{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:14.5px;color:#DCE6DE;text-decoration:none}
+.hig b{color:var(--gold2);font-weight:600;text-decoration:underline;text-decoration-color:rgba(231,212,168,.45);text-underline-offset:4px;transition:text-decoration-color .3s}
+.hig:hover b{text-decoration-color:var(--gold2)}
+.hig svg{width:14px;height:14px;color:var(--gold2);transition:transform .45s var(--e)}
+.hig:hover svg{transform:translateX(3px)}
+.hig[hidden],.wig[hidden]{display:none}
 /* waves */
 .wv{position:absolute;left:0;right:0;bottom:-1px;height:54px;overflow:hidden;pointer-events:none;z-index:2}
 .wv svg{position:absolute;left:0;bottom:0;width:200%;height:100%;animation:wv 60s linear infinite}
@@ -213,6 +219,7 @@ td.n{color:var(--line)}
 .post figcaption{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px}
 .post figcaption span{font:600 12px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:var(--card);padding:6px 9px;border-radius:999px}
 .wnote{margin-top:28px;color:var(--soft);font-size:15px}
+.wig{margin-top:22px}
 /* contact: next steps */
 .next{list-style:none;margin:6px 0 4px;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:n}
 .next li{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px;counter-increment:n}
@@ -436,7 +443,7 @@ footer{background:var(--green2);color:#B4C7BA;font-size:14.5px}
 <header id="hd">
 <nav class="nav" aria-label="Main">
 <a class="logo" href="#top"><svg viewBox="-6 -6 112 112" aria-hidden="true"><path d="M40.60 76.00 Q35.80 67.22 24.15 66.50 Q30.60 76.23 40.60 76.00 Z M41.20 74.00 Q51.14 72.83 56.17 62.30 Q44.74 64.64 41.20 74.00 Z M42.60 62.00 Q40.22 54.81 31.57 53.38 Q35.05 61.43 42.60 62.00 Z M43.60 60.00 Q51.09 58.91 54.00 50.63 Q45.47 52.66 43.60 60.00 Z M45.60 50.00 Q44.94 45.00 39.35 43.53 Q40.63 49.17 45.60 50.00 Z M46.80 48.50 Q51.70 47.33 52.59 41.61 Q47.11 43.47 46.80 48.50 Z" fill="#9FC3A8"/><path class="mk-coil" d="M41.00 93.00 C39.00 72.00 46.00 52.00 47.00 31.00 L47.23 30.03 L47.51 29.08 L47.84 28.17 L48.23 27.29 L48.66 26.44 L49.14 25.64 L49.66 24.87 L50.22 24.15 L50.82 23.47 L51.45 22.83 L52.11 22.25 L52.79 21.71 L53.50 21.22 L54.23 20.78 L54.97 20.39 L55.73 20.05 L56.50 19.77 L57.27 19.53 L58.05 19.34 L58.82 19.21 L59.60 19.12 L60.37 19.08 L61.13 19.09 L61.88 19.14 L62.62 19.24 L63.33 19.39 L64.04 19.57 L64.71 19.79 L65.37 20.06 L66.00 20.35 L66.61 20.69 L67.18 21.05 L67.73 21.45 L68.24 21.87 L68.72 22.31 L69.17 22.78 L69.58 23.27 L69.96 23.78 L70.30 24.31 L70.60 24.84 L70.87 25.39 L71.10 25.95 L71.29 26.51 L71.45 27.08 L71.56 27.65 L71.65 28.22 L71.69 28.78 L71.71 29.34 L71.68 29.89 L71.63 30.43 L71.54 30.97 L71.42 31.49 L71.28 31.99 L71.10 32.48 L70.89 32.95 L70.67 33.40 L70.41 33.83 L70.13 34.24 L69.84 34.63 L69.52 35.00 L69.19 35.34 L68.84 35.65 L68.47 35.94 L68.09 36.20 L67.71 36.44 L67.31 36.65 L66.91 36.83 L66.50 36.98 L66.08 37.11 L65.67 37.21 L65.25 37.29 L64.84 37.34 L64.43 37.36 L64.02 37.36 L63.62 37.33 L63.23 37.28 L62.85 37.20 L62.47 37.10 L62.11 36.99 L61.76 36.85 L61.42 36.69 L61.10 36.51 L60.79 36.32 L60.50 36.11 L60.22 35.89 L59.96 35.65 L59.72 35.40 L59.50 35.14 L59.30 34.87 L59.12 34.59 L58.95 34.30 L58.81 34.01 L58.69 33.71 L58.58 33.41 L58.50 33.11 L58.43 32.81 L58.39 32.50 L58.36 32.20 L58.35 31.91 L58.37 31.61 L58.39 31.32 L58.44 31.04 L58.50 30.76 L58.58 30.49 L58.67 30.23 L58.78 29.98 L58.90 29.73 L59.04 29.50 L59.18 29.28 L59.34 29.08 L59.51 28.88 L59.69 28.70 L59.87 28.53 L60.07 28.37 L60.27 28.23 L60.48 28.11 L60.69 27.99 L60.90 27.90 L61.12 27.81 L61.34 27.74" fill="none" stroke="#E7D4A8" stroke-width="5.20" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.00 95.00 q5.00 -4.00 10.00 0 t10.00 0 t10.00 0 t10.00 0 t10.00 0 t10.00 0 t10.00 0" fill="none" stroke="#9FC3A8" stroke-width="3.20" stroke-linecap="round"/></svg><span><b>Fern</b>Flow</span></a>
-<div class="links"><a href="#how">How it works</a><a href="#work">Our work</a><a href="#packages">Packages</a><a href="#plan">Your plan</a><a href="#about">About</a></div>
+<div class="links"><a href="#how">How it works</a><a href="#work">Our work</a><a href="#packages">Packages</a><a href="#plan">Your plan</a><a href="#about">About</a><a id="n-ig" href="#contact" hidden rel="noopener">Instagram</a></div>
 <a class="btn b-gold" href="#contact">Free page check</a>
 </nav>
 </header>
@@ -451,6 +458,7 @@ footer{background:var(--green2);color:#B4C7BA;font-size:14.5px}
 <div class="row"><a class="btn b-gold b-wa" id="h-wa" href="#contact"><svg aria-hidden="true"><use href="#wa"/></svg>Get a free page check</a><a class="btn b-ghost" href="#packages">See packages</a></div>
 <p class="offer"><i aria-hidden="true"></i><span><b>Founding offer:</b> half price on your first month for the first <b id="spots">3</b> businesses<span id="offer-end"></span>.</span></p>
 <a class="chip" href="#reviews"><span class="stars" aria-hidden="true"><svg><use href="#st"/></svg><svg><use href="#st"/></svg><svg><use href="#st"/></svg><svg><use href="#st"/></svg><svg><use href="#st"/></svg></span>5.0 from AuroSmart, our first client</a>
+<a class="hig" id="h-ig" href="#contact" hidden rel="noopener">See our posts on Instagram <b id="h-igh"></b><svg aria-hidden="true"><use href="#ar"/></svg></a>
 <p class="where">For small businesses anywhere in the world, in English and Afrikaans. Run from the Garden Route, South Africa.</p>
 </div>
 </div>
@@ -518,6 +526,7 @@ footer{background:var(--green2);color:#B4C7BA;font-size:14.5px}
 <div class="head"><div><p class="eb">Our work</p><h2>One week on AuroSmart's page.</h2></div><p>Real posts from the AuroSmart page we run, 16 to 22 November: a service, a lifestyle post, an installation, a question customers ask, a product and a weekly challenge that gets people commenting.</p></div>
 <div class="posts" id="posts"></div>
 <p class="wnote">Every client's posts are made around their own brand, photos and voice. Tap a post to pause it.</p>
+<a class="btn b-green wig" id="w-ig" href="#contact" hidden rel="noopener">See more on our Instagram<svg aria-hidden="true"><use href="#ar"/></svg></a>
 </div>
 <div class="wv" aria-hidden="true"><svg class="b" viewBox="0 0 2880 54" preserveAspectRatio="none"><path data-wv="2880,720,8,24,54" style="fill:var(--green)" d="M0 24H2880V54H0Z"/></svg><svg viewBox="0 0 2880 54" preserveAspectRatio="none"><path data-wv="2880,480,6,31,54" style="fill:var(--green)" d="M0 31H2880V54H0Z"/></svg></div>
 </section>
@@ -1305,7 +1314,12 @@ document.querySelectorAll(".post .pm").forEach(b => b.addEventListener("click", 
 const fmt = n => { const d = n.replace(/\D/g, ""); const l = d.startsWith("27") ? "0" + d.slice(2) : d; return l.replace(/(\d{3})(\d{3})(\d{4})/, "$1 $2 $3"); };
 if (SITE.whatsapp) { $("c-wa").textContent = fmt(SITE.whatsapp); $("c-wa").href = $("f-wa2").href = "https://wa.me/" + SITE.whatsapp.replace(/\D/g, ""); }
 if (SITE.email) { $("c-em").textContent = SITE.email; $("c-em").href = "mailto:" + SITE.email; $("r-em").hidden = false; }
-if (SITE.instagram) { const ig = "https://www.instagram.com/" + SITE.instagram; $("c-ig").textContent = "@" + SITE.instagram; $("c-ig").href = $("f-ig").href = ig; $("r-ig").hidden = $("f-ig").hidden = false; }
+if (SITE.instagram) {
+  const ig = "https://www.instagram.com/" + SITE.instagram + "/";
+  $("c-ig").textContent = $("h-igh").textContent = "@" + SITE.instagram;
+  ["c-ig", "f-ig", "n-ig", "h-ig", "w-ig"].forEach(id => { $(id).href = ig; $(id).target = "_blank"; });
+  ["r-ig", "f-ig", "n-ig", "h-ig", "w-ig"].forEach(id => { $(id).hidden = false; });
+}
 if (SITE.facebook) { $("c-fb").href = $("f-fb").href = SITE.facebook; $("r-fb").hidden = $("f-fb").hidden = false; }
 if (SITE.community) { $("c-ch").href = $("f-ch").href = SITE.community; $("c-ch").target = $("f-ch").target = "_blank"; $("r-ch").hidden = $("f-ch").hidden = false; }
 if (SITE.pay) {
